@@ -7,11 +7,14 @@ from datetime import datetime
 import time
 import math
 
-# Load environment variables
-load_dotenv()
+# Load environment variables (local) OR Streamlit Secrets (cloud)
+if 'GOOGLE_API_KEY' in st.secrets:
+    GOOGLE_API_KEY = st.secrets["GOOGLE_API_KEY"]  # For Streamlit Cloud
+else:
+    load_dotenv()
+    GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")   # For local
 
 # Configure Gemini - Using stable model
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 genai.configure(api_key=GOOGLE_API_KEY)
 model = genai.GenerativeModel('models/gemini-3.1-flash-lite')
 
